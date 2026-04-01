@@ -1,16 +1,19 @@
 import { useUser } from "@clerk/clerk-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useCallback } from "react";
 import { BarLoader } from "react-spinners";
 
 const Onboarding = () => {
   const { user, isLoaded } = useUser();
   const navigate = useNavigate();
 
-  const navigateUser = (currRole) => {
-    navigate(currRole === "recruiter" ? "/post-job" : "/jobs");
-  };
+  const navigateUser = useCallback(
+    (currRole) => {
+      navigate(currRole === "recruiter" ? "/post-job" : "/jobs");
+    },
+    [navigate]
+  );
 
   const handleRoleSelection = async (role) => {
     await user
@@ -28,7 +31,7 @@ const Onboarding = () => {
     if (user?.unsafeMetadata?.role) {
       navigateUser(user.unsafeMetadata.role);
     }
-  }, [user]);
+  }, [user, navigateUser]);
 
   if (!isLoaded) {
     return <BarLoader className="mb-4" width={"100%"} color="#36d7b7" />;
