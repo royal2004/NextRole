@@ -70,7 +70,7 @@ const LandingPage = () => {
 
       {/* <img src="/banner.jpeg" className="w-full" /> */}
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mx-10">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mx-auto">
         <Card>
           <CardHeader>
             <CardTitle className="font-bold">For Job Seekers</CardTitle>
@@ -89,7 +89,7 @@ const LandingPage = () => {
         </Card>
       </section>
 
-      <Accordion type="multiple" className="w-full mx-10">
+      <Accordion type="multiple" className="w-full mx-auto">
         {faqs.map((faq, index) => (
           <AccordionItem key={index} value={`item-${index + 1}`}>
             <AccordionTrigger>{faq.question}</AccordionTrigger>
